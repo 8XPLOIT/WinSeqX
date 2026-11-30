@@ -11,7 +11,6 @@ const WINSEQ_DATA = {
       tag: "[Archiver]",
       title: "WinRAR / 7-Zip",
       diagramType: "radial-ring",
-      diagramLabel: "RING",
       info: "Menyesuaikan dengan arsitektur Windows yaitu 32-Bit atau 64-Bit. Dipasang paling awal untuk membuka/mengekstrak seluruh paket master driver maupun aplikasi yang berformat .rar, .zip, atau .7z.",
       tasks: [
         "Cek arsitektur sistem Windows (32-Bit atau 64-Bit)",
@@ -25,7 +24,6 @@ const WINSEQ_DATA = {
       tag: "[Drivers]",
       title: "Snappy Driver (SDI) / DriverPack / 3DP / IObit Driver Booster",
       diagramType: "segmented-arc",
-      diagramLabel: "ARC-8",
       info: "Menggunakan salah satu driver yang tersedia; mengutamakan Snappy Driver Installer (SDI) karena instalasi lebih cepat dan selektif daripada DriverPack. Wajib Restart setelah tahap ini agar modul hardware & grafis berjalan optimal.",
       tasks: [
         "Jalankan Snappy Driver Installer (prioritas) / DriverPack / 3DP / Driver Booster",
@@ -39,7 +37,6 @@ const WINSEQ_DATA = {
       tag: "[Component]",
       title: "AIO Visual C++, DirectX, .NET Framework",
       diagramType: "hex-gauge",
-      diagramLabel: "HEX",
       info: "Aplikasi Windows sangat bergantung support atau tidaknya sebagian besar aplikasi dengan adanya Visual C+, DirectX, dan .NETfx (expert user). Dipasang di awal agar tidak muncul error missing .dll.",
       tasks: [
         "Install AIO Visual C++ Redistributable (x86 & x64)",
@@ -53,7 +50,6 @@ const WINSEQ_DATA = {
       tag: "[Doc Managers]",
       title: "Microsoft Office 2007 / 2010 / 2016 / 2019 / LTSC",
       diagramType: "dual-orbit",
-      diagramLabel: "ORBIT",
       info: "Menggunakan versi build Ms. Office yang disarankan dengan performa dan kompatibilitas yang stabil. Dipasang saat kondisi sistem masih bersih dan ringan agar proses instalasi cepat dan minim corrupt.",
       tasks: [
         "Pilih versi & build Microsoft Office yang stabil sesuai kebutuhan klien",
@@ -67,7 +63,6 @@ const WINSEQ_DATA = {
       tag: "[Readers]",
       title: "Adobe Reader / Acrobat Reader DC",
       diagramType: "diamond-gauge",
-      diagramLabel: "DIAMOND",
       info: "Adobe Reader DC adalah pilihan untuk expert user, umumnya gunakan Adobe Reader. Untuk Windows 8.1/10/11 sebenarnya tidak memerlukan Reader PDF tambahan, namun tetap disarankan untuk kebutuhan cetak & form dokumen.",
       tasks: [
         "Install Adobe Reader (umum) atau Acrobat Reader DC (expert user)",
@@ -80,7 +75,6 @@ const WINSEQ_DATA = {
       tag: "[Activator]",
       title: "Windows Loader / Re-Loader 2.6 Final / AIO Activators / MAS",
       diagramType: "cyber-meter",
-      diagramLabel: "GAUGE",
       info: "Hanya jika diperlukan karena sebagian instalasi Windows memiliki activator sendiri (built-in activators). Ditaruh setelah Windows & Office terpasang agar aktivasi keduanya cukup dijalankan dalam satu kali kerja (single-run).",
       tasks: [
         "Cek status aktivasi bawaan Windows (built-in activator)",
@@ -94,7 +88,6 @@ const WINSEQ_DATA = {
       tag: "[Browsers]",
       title: "Google Chrome / Mozilla Firefox",
       diagramType: "radar-sweep",
-      diagramLabel: "RADAR",
       info: "Mengutamakan Google Chrome, untuk PC dengan spek tinggi mengutamakan Firefox (atau sesuai preferensi user). Jalankan browser sekali setelah terinstal agar profil pengguna terbentuk sebelum pasang IDM.",
       tasks: [
         "Install Google Chrome (utama) atau Mozilla Firefox (spek tinggi)",
@@ -108,7 +101,6 @@ const WINSEQ_DATA = {
       tag: "[Download Manager]",
       title: "IDM (Internet Download Manager)",
       diagramType: "pulse-ring",
-      diagramLabel: "PULSE",
       info: "Solusi download menggunakan IDM versi terbaru (expert user) jika diperlukan. Dipasang tepat setelah browser dibuka agar ekstensi IDM Integration Module otomatis terdeteksi.",
       tasks: [
         "Install IDM versi terbaru (jika diperlukan)",
@@ -122,7 +114,6 @@ const WINSEQ_DATA = {
       tag: "[Video Players]",
       title: "PotPlayer / KMPlayer",
       diagramType: "wave-orb",
-      diagramLabel: "ORB",
       info: "PotPlayer adalah video player terbaik dengan performa stabil di semua device, mendukung hampir semua codec Windows. KMPlayer dapat digunakan sebagai alternatif.",
       tasks: [
         "Install PotPlayer (rekomendasi utama) atau KMPlayer",
@@ -135,7 +126,6 @@ const WINSEQ_DATA = {
       tag: "[Audio Players]",
       title: "AIMP4 / Winamp",
       diagramType: "equalizer-arc",
-      diagramLabel: "SONIC",
       info: "Gunakan AIMP versi terbaru untuk pemutar musik yang ringan dan jernih; alternatif bisa menggunakan Winamp.",
       tasks: [
         "Install AIMP4 versi terbaru (atau Winamp sebagai alternatif)",
@@ -148,7 +138,6 @@ const WINSEQ_DATA = {
       tag: "[Webcams]",
       title: "WebcamMax / Camersoft / Webcam7",
       diagramType: "aperture-ring",
-      diagramLabel: "LENS",
       info: "Menggunakan salah satu aplikasi webcam yang tersedia atau sesuai kebutuhan user (opsional). User wanita biasa menggunakan WebCamMax dengan efek bervariasi.",
       tasks: [
         "Konfirmasi kebutuhan aplikasi kamera dengan user (opsional)",
@@ -161,7 +150,6 @@ const WINSEQ_DATA = {
       tag: "[Uninstallers]",
       title: "Uninstall Tool / Total Uninstall / Revo Uninstaller Pro",
       diagramType: "shield-grid",
-      diagramLabel: "PORTABLE",
       info: "Uninstaller jika diperlukan (expert user). Semua aplikasi tersebut disarankan menggunakan versi Portable dari flashdisk teknisi agar tidak diinstal permanen dan disalahgunakan user awam.",
       tasks: [
         "Siapkan versi Portable di media flashdisk teknisi",
@@ -174,7 +162,6 @@ const WINSEQ_DATA = {
       tag: "[Protectors]",
       title: "Avast Internet Security / Smadav",
       diagramType: "fortress-ring",
-      diagramLabel: "SHIELD",
       info: "Instalasi terakhir menggunakan Antivirus terpercaya: Antivirus Luar (Avast) dan Dalam (Smadav) guna melancarkan penginstalan aplikasi-aplikasi sebelumnya. Masukkan folder activator ke Exclusion List.",
       tasks: [
         "Tambahkan folder master activator/patch ke Exclusion List",
@@ -188,7 +175,6 @@ const WINSEQ_DATA = {
       tag: "[Cleaners]",
       title: "CCleaner / Glary Utilities / Clean Master",
       diagramType: "sweep-arc",
-      diagramLabel: "SWEEP",
       info: "CCleaner versi terbaru; untuk expert user bisa memilih Glary Utilities. Dijalankan paling akhir untuk menyapu bersih seluruh file sampah sisa instalasi (Temp), sisa ekstrak WinRAR, dan cache registry.",
       tasks: [
         "Install CCleaner versi terbaru atau Glary Utilities (expert user)",
@@ -204,7 +190,6 @@ const WINSEQ_DATA = {
       tag: "[Windows Setting / CPanel]",
       title: "Disable Windows Update",
       diagramType: "lock-ring",
-      diagramLabel: "LOCK",
       info: "Masuk ke Control Panel / Settings masing-masing Windows untuk menonaktifkan Windows Update (gunakan aplikasi tambahan khusus Windows 10/11 bila perlu) sebelum terhubung ke internet agar driver tidak tertimpa.",
       tasks: [
         "Buka Control Panel / Windows Services / Update Blocker (Windows 10/11)",
@@ -217,7 +202,6 @@ const WINSEQ_DATA = {
       tag: "[Apps Integration]",
       title: "Browsers with IDM & Default Third-Party Apps",
       diagramType: "link-nodes",
-      diagramLabel: "SYNC",
       info: "Mengecek integrasi antara satu aplikasi dengan aplikasi pihak ketiga lainnya seperti Browser dengan IDM, ekstensi satu dengan lainnya, serta memastikan audio dibuka oleh audio player dan video dibuka oleh video player yang terinstal.",
       tasks: [
         "Nyalakan koneksi internet & pastikan ekstensi IDM aktif di Browser",
@@ -230,7 +214,6 @@ const WINSEQ_DATA = {
       tag: "[Apps Fixing]",
       title: "Cek Semua Aplikasi yang Sudah Terinstal",
       diagramType: "diagnostic-ring",
-      diagramLabel: "CHECK",
       info: "Membuka dan mengecek semua kondisi aplikasi setelah melakukan proses instalasi termasuk semua start pop-up pada aplikasi seperti Ms. Office, IDM, Browsers, Readers, dll.",
       tasks: [
         "Buka Ms. Office, IDM, Browser, dan Reader satu per satu",
@@ -244,7 +227,6 @@ const WINSEQ_DATA = {
       tag: "[Windows Run Command]",
       title: "msconfig & Startup Optimization",
       diagramType: "turbo-dial",
-      diagramLabel: "BOOT",
       info: "Mengorganisir startup Windows setelah semua aplikasi terinstal dan dibuka pertama kali. Gunakan msconfig / Task Manager Startup untuk mendisable aplikasi yang ikut terbuka saat startup agar booting cepat.",
       tasks: [
         "Buka Run (Win + R) ketik msconfig / buka Task Manager > Startup",
@@ -257,7 +239,6 @@ const WINSEQ_DATA = {
       tag: "[Running Test & Restore Point]",
       title: "Uji Fungsi Aplikasi Terpilih & System Restore",
       diagramType: "core-complete",
-      diagramLabel: "FINAL",
       info: "Melakukan Running Test menggunakan aplikasi terpilih dan pengecekan fungsi vital hardware (Keyboard, Touchpad, Audio, Mic, Webcam, Wi-Fi, Port USB), lalu buat System Restore Point sebagai jaring pengaman.",
       tasks: [
         "Lakukan Running Test pada aplikasi terpilih & cek fungsi hardware vital",

@@ -6,17 +6,20 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "winseqx_8xploit_state_v1";
+  const STORAGE_KEY = "winseqx_8xploit_session_v2";
 
   let state = {
+    isSessionActive: false,
+    customerName: "",
+    laptopModel: "",
+    targetOS: "Windows 10 Pro (64-Bit)",
+    partitionScheme: "GPT + UEFI (Windows 8.1 / 10 / 11 64-Bit)",
+    technicianName: "Kapten Nemo",
     checkedTasks: {},
     customApps: [],
-    clientName: "",
-    technicianName: "Kapten Nemo",
     filter: "all"
   };
 
-  // Load saved state from LocalStorage
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -43,7 +46,7 @@
   }
 
   // ========================================================================
-  // Unique SVG Percentage Diagram Factory (19 Distinct Visual Styles)
+  // Unique SVG Percentage Diagram Factory (Clean — No Text Labels Inside)
   // ========================================================================
   function renderUniqueDiagram(type, percent) {
     const p = Math.max(0, Math.min(100, Math.round(percent)));
@@ -56,8 +59,8 @@
       : "none";
 
     const centerText = `
-      <text x="34" y="37" text-anchor="middle" fill="${isDone ? "#6ee7b7" : "#fafafa"}"
-            font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">
+      <text x="34" y="38" text-anchor="middle" fill="${isDone ? "#6ee7b7" : "#fafafa"}"
+            font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">
         ${p}%
       </text>
     `;
@@ -149,7 +152,7 @@
 
       case "cyber-meter": {
         const r = 26;
-        const arcLen = Math.PI * r * 1.5; // 270 deg
+        const arcLen = Math.PI * r * 1.5;
         const fullCircle = 2 * Math.PI * r;
         const filled = (p / 100) * arcLen;
         return `
@@ -291,7 +294,6 @@
       }
 
       default: {
-        // Advance setup distinct rings (lock-ring, link-nodes, diagnostic-ring, turbo-dial, core-complete)
         const r = 25;
         const c = 2 * Math.PI * r;
         const off = c - (p / 100) * c;
@@ -309,14 +311,56 @@
   }
 
   // ========================================================================
+  // View Switching (Intake Gate vs Active Checklist)
+  // ========================================================================
+  function syncViewMode() {
+    const intakeSec = document.getElementById("intake-section");
+    const workspaceSec = document.getElementById("checklist-workspace");
+
+    if (state.isSessionActive && state.customerName && state.laptopModel) {
+      intakeSec.classList.add("hidden");
+      workspaceSec.classList.remove("hidden");
+      updateSessionDisplay();
+      renderAll();
+    } else {
+      intakeSec.classList.remove("hidden");
+      workspaceSec.classList.add("hidden");
+      document.getElementById("form-customer").value = state.customerName || "";
+      document.getElementById("form-laptop").value = state.laptopModel || "";
+      document.getElementById("form-os").value = state.targetOS || "Windows 10 Pro (64-Bit)";
+      document.getElementById("form-partition").value = state.partitionScheme || "GPT + UEFI (Windows 8.1 / 10 / 11 64-Bit)";
+      document.getElementById("form-tech").value = state.technicianName || "Kapten Nemo";
+    }
+  }
+
+  function updateSessionDisplay() {
+    document.getElementById("display-unit-title").textContent =
+      `${state.customerName} — ${state.laptopModel}`;
+    document.getElementById("display-os-chip").textContent = `OS: ${state.targetOS}`;
+    document.getElementById("display-part-chip").textContent = `Partisi: ${state.partitionScheme}`;
+    document.getElementById("display-tech-chip").textContent = `Teknisi: ${state.technicianName || "Kapten Nemo"}`;
+
+    // Print Report Header Sync
+    document.getElementById("print-customer").textContent = state.customerName;
+    document.getElementById("print-laptop").textContent = state.laptopModel;
+    document.getElementById("print-os").textContent = state.targetOS;
+    document.getElementById("print-partition").textContent = state.partitionScheme;
+    document.getElementById("print-tech").textContent = state.technicianName || "Kapten Nemo";
+    document.getElementById("print-date").textContent = new Date().toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  // ========================================================================
   // Progress Calculations
   // ========================================================================
   function getCategoryStats(item) {
     const total = item.tasks.length;
     let done = 0;
     item.tasks.forEach((_, idx) => {
-      const taskKey = `${item.id}-t${idx}`;
-      if (state.checkedTasks[taskKey]) done++;
+      if (state.checkedTasks[`${item.id}-t${idx}`]) done++;
     });
     const percent = total === 0 ? 0 : Math.round((done / total) * 100);
     return { done, total, percent, isComplete: done === total && total > 0 };
@@ -349,21 +393,18 @@
     const regPct = regTotal === 0 ? 0 : Math.round((regDone / regTotal) * 100);
     const advPct = advTotal === 0 ? 0 : Math.round((advDone / advTotal) * 100);
 
-    // Update Master Gauge
     document.getElementById("master-diagram").innerHTML = renderUniqueDiagram("dual-orbit", allPct);
-    document.getElementById("master-stats").innerHTML = `<strong>${allDone}</strong> / ${allTotal} Tasks Selesai`;
+    document.getElementById("master-stats").innerHTML = `<strong>${allDone}</strong> / ${allTotal} Tasks Selesai (${allPct}%)`;
     const masterBar = document.getElementById("master-bar");
     masterBar.style.width = `${allPct}%`;
     masterBar.classList.toggle("is-complete", allPct === 100);
 
-    // Update Regular Gauge
     document.getElementById("reg-diagram").innerHTML = renderUniqueDiagram("segmented-arc", regPct);
     document.getElementById("reg-stats").innerHTML = `<strong>${regDone}</strong> / ${regTotal} Tasks (14 Kategori)`;
     const regBar = document.getElementById("reg-bar");
     regBar.style.width = `${regPct}%`;
     regBar.classList.toggle("is-complete", regPct === 100);
 
-    // Update Advance Gauge
     document.getElementById("adv-diagram").innerHTML = renderUniqueDiagram("cyber-meter", advPct);
     document.getElementById("adv-stats").innerHTML = `<strong>${advDone}</strong> / ${advTotal} Tasks (5 Tahap)`;
     const advBar = document.getElementById("adv-bar");
@@ -377,13 +418,11 @@
   function createCardElement(item) {
     const stats = getCategoryStats(item);
 
-    // Apply Filter
     if (state.filter === "pending" && stats.isComplete) return null;
     if (state.filter === "completed" && !stats.isComplete) return null;
 
     const card = document.createElement("article");
     card.className = `glass cat-card ${stats.isComplete ? "card-completed" : ""}`;
-    card.dataset.id = item.id;
 
     const tasksHtml = item.tasks
       .map((taskLabel, idx) => {
@@ -410,7 +449,6 @@
           </div>
           <div class="diagram-box" title="Progress Kategori: ${stats.percent}%">
             ${renderUniqueDiagram(item.diagramType, stats.percent)}
-            <span class="diagram-label-type">${item.diagramLabel}</span>
           </div>
         </div>
         <p class="cat-info">${item.info}</p>
@@ -431,9 +469,8 @@
       </div>
     `;
 
-    // Bind task item clicks
     card.querySelectorAll(".task-item").forEach(li => {
-      li.addEventListener("click", e => {
+      li.addEventListener("click", () => {
         const key = li.dataset.taskKey;
         state.checkedTasks[key] = !state.checkedTasks[key];
         saveState();
@@ -441,9 +478,7 @@
       });
     });
 
-    // Bind quick toggle button
-    const quickBtn = card.querySelector("[data-toggle-cat]");
-    quickBtn.addEventListener("click", () => {
+    card.querySelector("[data-toggle-cat]").addEventListener("click", () => {
       const targetState = !stats.isComplete;
       item.tasks.forEach((_, idx) => {
         state.checkedTasks[`${item.id}-t${idx}`] = targetState;
@@ -525,35 +560,38 @@
     updateGlobalTelemetry();
   }
 
-  // ========================================================================
-  // Initialize Events & UI Bindings
-  // ========================================================================
   function init() {
     loadState();
 
-    const clientInput = document.getElementById("input-client");
-    const techInput = document.getElementById("input-tech");
-    clientInput.value = state.clientName || "";
-    techInput.value = state.technicianName || "Kapten Nemo";
+    // Intake Form Submission
+    document.getElementById("unit-intake-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const cust = document.getElementById("form-customer").value.trim();
+      const lap = document.getElementById("form-laptop").value.trim();
+      if (!cust || !lap) return;
 
-    clientInput.addEventListener("input", e => {
-      state.clientName = e.target.value;
+      state.customerName = cust;
+      state.laptopModel = lap;
+      state.targetOS = document.getElementById("form-os").value;
+      state.partitionScheme = document.getElementById("form-partition").value;
+      state.technicianName = document.getElementById("form-tech").value.trim() || "Kapten Nemo";
+      state.isSessionActive = true;
+
       saveState();
+      syncViewMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    techInput.addEventListener("input", e => {
-      state.technicianName = e.target.value;
+    // Edit Unit Button (Return to Intake Form keeping checklist)
+    document.getElementById("btn-edit-unit").addEventListener("click", () => {
+      state.isSessionActive = false;
       saveState();
+      syncViewMode();
     });
 
-    // Filter buttons
+    // Filter Buttons
     document.querySelectorAll(".filter-pill").forEach(pill => {
-      if (pill.dataset.filter === state.filter) {
-        pill.classList.add("active");
-      } else {
-        pill.classList.remove("active");
-      }
-
+      pill.classList.toggle("active", pill.dataset.filter === state.filter);
       pill.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
         pill.classList.add("active");
@@ -564,19 +602,18 @@
     });
 
     // Add Custom App
-    const customForm = document.getElementById("custom-app-form");
-    const customInput = document.getElementById("custom-app-input");
-    customForm.addEventListener("submit", e => {
+    document.getElementById("custom-app-form").addEventListener("submit", e => {
       e.preventDefault();
-      const val = customInput.value.trim();
+      const input = document.getElementById("custom-app-input");
+      const val = input.value.trim();
       if (!val) return;
       state.customApps.push({ name: val, done: false });
-      customInput.value = "";
+      input.value = "";
       saveState();
       renderAll();
     });
 
-    // Check All / Reset All
+    // Check All
     document.getElementById("btn-complete-all").addEventListener("click", () => {
       WINSEQ_DATA.regular.forEach(item => {
         item.tasks.forEach((_, idx) => {
@@ -593,22 +630,31 @@
       renderAll();
     });
 
+    // New Unit / Reset Session
     document.getElementById("btn-reset-all").addEventListener("click", () => {
-      if (!confirm("Reset semua checklist instalasi ke 0% untuk laptop klien baru?")) return;
-      state.checkedTasks = {};
-      state.customApps = [];
-      state.clientName = "";
-      clientInput.value = "";
+      if (!confirm("Reset seluruh checklist & mulai sesi baru untuk laptop pelanggan berikutnya?")) return;
+      state = {
+        isSessionActive: false,
+        customerName: "",
+        laptopModel: "",
+        targetOS: "Windows 10 Pro (64-Bit)",
+        partitionScheme: "GPT + UEFI (Windows 8.1 / 10 / 11 64-Bit)",
+        technicianName: state.technicianName || "Kapten Nemo",
+        checkedTasks: {},
+        customApps: [],
+        filter: "all"
+      };
       saveState();
-      renderAll();
+      syncViewMode();
     });
 
-    // Print / Save Report
+    // Print Report
     document.getElementById("btn-print").addEventListener("click", () => {
+      updateSessionDisplay();
       window.print();
     });
 
-    renderAll();
+    syncViewMode();
   }
 
   document.addEventListener("DOMContentLoaded", init);
