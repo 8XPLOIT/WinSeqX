@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>WinSeqX — Windows Sequence Installation Guide | 8XPLOIT</title>
+  <meta name="description" content="SOP Urutan Install Ulang Windows & Post-Install Checklist by Kapten Nemo (8XPLOIT)." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Top Brand Bar -->
+    <header class="glass topbar">
+      <div class="brand">
+        <div class="brand-logo">8X</div>
+        <div class="brand-title-group">
+          <h1>
+            WINDOWS SEQUENCE INSTALLATION GUIDE
+            <span class="badge-pill">Kapten Nemo • SOP v2.0</span>
+          </h1>
+          <p class="brand-subtitle">
+            Standar Operasional Prosedur Install Ulang Laptop &amp; Deployment Telemetry (Pure Vanilla)
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary" id="btn-complete-all">
+          ✓ Centang Semua
+        </button>
+        <button type="button" class="btn" id="btn-print">
+          🖨 Print / PDF Laporan
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-all">
+          ↺ Reset Sesi
+        </button>
+      </div>
+    </header>
+
+    <!-- Master Telemetry Dashboard -->
+    <section class="telemetry-grid" aria-label="Ringkasan Progres Instalasi">
+      <div class="glass telemetry-card">
+        <div class="telemetry-info">
+          <div class="telemetry-label">Total Deployment Progress</div>
+          <div class="telemetry-title">Keseluruhan SOP (Regular + Advance)</div>
+          <div class="telemetry-stats" id="master-stats"><strong>0</strong> / 0 Tasks Selesai</div>
+          <div class="telemetry-bar-wrap">
+            <div class="telemetry-bar-fill" id="master-bar"></div>
+          </div>
+        </div>
+        <div class="diagram-box" id="master-diagram"></div>
+      </div>
+
+      <div class="glass telemetry-card">
+        <div class="telemetry-info">
+          <div class="telemetry-label">Phase 01 • Regular Sequence</div>
+          <div class="telemetry-title">Instalasi Aplikasi (1–14)</div>
+          <div class="telemetry-stats" id="reg-stats"><strong>0</strong> / 0 Tasks</div>
+          <div class="telemetry-bar-wrap">
+            <div class="telemetry-bar-fill" id="reg-bar"></div>
+          </div>
+        </div>
+        <div class="diagram-box" id="reg-diagram"></div>
+      </div>
+
+      <div class="glass telemetry-card">
+        <div class="telemetry-info">
+          <div class="telemetry-label">Phase 02 • Advance Setup</div>
+          <div class="telemetry-title">Finishing &amp; Tweaks (A1–A5)</div>
+          <div class="telemetry-stats" id="adv-stats"><strong>0</strong> / 0 Tasks</div>
+          <div class="telemetry-bar-wrap">
+            <div class="telemetry-bar-fill" id="adv-bar"></div>
+          </div>
+        </div>
+        <div class="diagram-box" id="adv-diagram"></div>
+      </div>
+    </section>
+
+    <!-- Session Info & Filters -->
+    <section class="glass control-bar" aria-label="Kontrol Sesi & Filter">
+      <div class="session-inputs">
+        <input type="text" id="input-client" class="input-field" placeholder="Unit / Nama Klien (cth: Asus A455L - Budi)" />
+        <input type="text" id="input-tech" class="input-field" placeholder="Nama Teknisi" value="Kapten Nemo" />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter Status Kategori">
+        <button type="button" class="filter-pill active" data-filter="all">Semua Kategori</button>
+        <button type="button" class="filter-pill" data-filter="pending">Belum Selesai</button>
+        <button type="button" class="filter-pill" data-filter="completed">Sudah 100%</button>
+      </div>
+    </section>
+
+    <!-- Section 1: Regular Installation Sequence -->
+    <section aria-labelledby="heading-regular">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-regular">
+            <span class="section-number">BAGIAN 01</span>
+            Regular Installation Sequence (Urutan 1–14)
+          </h2>
+        </div>
+        <p class="section-desc">
+          Urutan prioritas instalasi berdasarkan ketergantungan sistem, efisiensi restart, dan keamanan aktivasi.
+        </p>
+      </div>
+
+      <div class="cards-grid" id="regular-grid"></div>
+    </section>
+
+    <!-- Section 2: Advance Setup & Finishing -->
+    <section aria-labelledby="heading-advance">
+      <div class="section-header">
+        <div>
+          <h2 id="heading-advance">
+            <span class="section-number">BAGIAN 02</span>
+            Advance Setup &amp; Finishing (Urutan A1–A5)
+          </h2>
+        </div>
+        <p class="section-desc">
+          Konfigurasi sistem pasca-instalasi, integrasi aplikasi pihak ketiga, startup control, dan uji kelayakan unit.
+        </p>
+      </div>
+
+      <div class="cards-grid" id="advance-grid"></div>
+    </section>
+
+    <!-- Section 3: Custom User Apps & Note by Experience -->
+    <section class="extra-grid" aria-label="Aplikasi Tambahan & Catatan Teknis">
+      <!-- Custom Request Apps Card -->
+      <div class="glass panel-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+          <div>
+            <h3>+ Aplikasi Tambahan (Request User)</h3>
+            <p class="panel-sub" style="margin-bottom:0;">
+              Diinstal di antara <strong>No. 11 &amp; No. 13</strong> (sebelum Antivirus aktif).
+            </p>
+          </div>
+          <div class="diagram-box" id="custom-app-diagram"></div>
+        </div>
+
+        <form class="custom-app-form" id="custom-app-form" style="margin-top:14px;">
+          <input type="text" id="custom-app-input" class="input-field"
+                 placeholder="Tambah aplikasi request (cth: CorelDRAW, Photoshop, Zoom)..." />
+          <button type="submit" class="btn btn-primary">Tambah</button>
+        </form>
+
+        <ul class="task-list" id="custom-apps-list"></ul>
+
+        <div class="note-callout">
+          <strong>*Syarat Aplikasi Ekstra:</strong> Aplikasi lain yang tidak tercantum di daftar karena permintaan user bisa ditambahkan dengan syarat <strong>menonaktifkan antivirus sementara</strong> untuk program yang menggunakan <em>Crack, Patch, dan Keygen</em>.
+        </div>
+      </div>
+
+      <!-- Note by Experience -->
+      <div class="glass panel-box">
+        <h3>Note by Experience — Panduan Partisi &amp; Firmware BIOS</h3>
+        <p class="panel-sub">
+          Acuan teknis lapangan sebelum melakukan booting &amp; clean install Windows:
+        </p>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Komponen / Mode</th>
+              <th>Keterangan &amp; Pasangan Wajib</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jenis Penyimpanan</strong></td>
+              <td><strong>HDD</strong> (<em>Hard Disk Drive</em>) dan <strong>SSD</strong> (<em>Solid State Drive</em>)</td>
+            </tr>
+            <tr>
+              <td><strong>MBR + Legacy BIOS</strong></td>
+              <td><strong>MBR</strong> (<em>Master Boot Record</em>) berpasangan dengan <strong>BIOS versi lama</strong>. Direkomendasikan untuk <strong>Windows 7</strong> (32-Bit/64-Bit) agar bebas kendala booting.</td>
+            </tr>
+            <tr>
+              <td><strong>GPT + UEFI</strong></td>
+              <td><strong>GPT</strong> (<em>GUID Partition Table</em>) berpasangan dengan <strong>UEFI versi baru</strong>. Wajib untuk clean install <strong>Windows 8.1, Windows 10, &amp; Windows 11 (64-Bit)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Convert MBR → GPT</strong></td>
+              <td>Dapat dilakukan <strong>tanpa backup / hapus data</strong> menggunakan <strong>MiniTool Partition Wizard</strong> (disarankan via WinPE bootable).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-callout">
+          <strong>Catatan Kapten Nemo:</strong> SOP ini bersifat dinamis dan dapat disesuaikan sewaktu-waktu apabila terdapat setting / tweaks tambahan di lapangan. <em>#CMIIW — Salam Satu Obeng!</em>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>WinSeqX</strong> • Windows Sequence Installation Guide — Crafted by <strong>Kapten Nemo</strong>
+      </div>
+      <div>
+        GitHub Pages Ready • Pure Vanilla HTML/CSS/JS • <a href="https://github.com/8XPLOIT" target="_blank" rel="noopener">github.com/8XPLOIT</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
