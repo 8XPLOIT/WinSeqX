@@ -1065,3 +1065,30 @@ body::before {
     color: #b91c1c !important;
   }
 }
+
+
+/* Intake Warning Divider & Yellow Alert Text */
+.intake-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 14px 0 10px;
+}
+
+.intake-warning {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #facc15;
+  text-align: center;
+  margin: 0;
+}
+
+.intake-warning a {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: underline;
+  transition: var(--transition);
+}
+
+.intake-warning a:hover {
+  color: #ffffff;
+}
