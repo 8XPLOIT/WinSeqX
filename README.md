@@ -16,4 +16,4 @@ Interactive Technician SOP & Post-Install Deployment Checklist built for **Kapte
 4. Pada bagian **Build and deployment**, pilih **Source: Deploy from a branch**, lalu pilih branch **`main`** dan folder **`/ (root)`**, kemudian klik **Save**.
 
 ---
-WinSeqX • Windows Sequence Installation Guide — Crafted by [Kapten Nemo](https://8xploit.github.io/nemo) © 2027 x [Mataram IT](https://mataramit.com)
+WinSeqX • Windows Sequence Installation Guide © 2027 — Crafted by [Kapten Nemo](https://8xploit.github.io/nemo) x [Mataram IT](https://mataramit.com)
